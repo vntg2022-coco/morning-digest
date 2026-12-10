@@ -13,7 +13,8 @@
     "db:migrate": "node --env-file=.env.local scripts/db-migrate.mjs",
     "verify": "npm run lint && NEXT_DIST_DIR=.next-verify next build --no-lint",
     "email:test": "node --env-file=.env.local scripts/send-test-email.mjs",
-    "stripe:setup": "node --env-file=.env.local scripts/stripe-setup.mjs"
+    "stripe:setup": "node --env-file=.env.local scripts/stripe-setup.mjs",
+    "social:drafts": "node --env-file=.env.local scripts/social-drafts.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.131.0",
