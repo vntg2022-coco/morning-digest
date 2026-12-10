@@ -17,6 +17,8 @@ const INK = '#121212'
 const MUTED = '#5a5a5a'
 const PAPER = '#f0eee9'
 const ACCENT = '#326891'
+// Satori lays out every div as flex; text blocks stack only in an explicit column.
+const COLUMN = { display: 'flex', flexDirection: 'column', width: '100%' }
 
 async function loadPost(id) {
   const url = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/rest/v1/social_posts?id=eq.${id}&select=account,content`
@@ -57,7 +59,9 @@ function Frame({ account, slide, total, children }) {
         <span>{`${LANGUAGE_BY_CODE[account.lang].name} × ${LANGUAGE_BY_CODE[account.native].name}`}</span>
         <span>{`${slide + 1} / ${total}`}</span>
       </div>
-      <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', flex: 1 }}>{children}</div>
+      <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', flexGrow: 1, flexShrink: 1, minHeight: 0 }}>
+        {children}
+      </div>
       <div style={{ display: 'flex', fontFamily: 'Libre Franklin', fontSize: 30, color: MUTED, borderTop: `1px solid ${MUTED}`, paddingTop: 24 }}>
         {`@${account.id}`}
       </div>
@@ -67,7 +71,7 @@ function Frame({ account, slide, total, children }) {
 
 function Pair({ learn, native, big }) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column' }}>
+    <div style={COLUMN}>
       <div style={{ fontSize: big ? 76 : 62, fontWeight: 700, lineHeight: 1.2 }}>{learn}</div>
       <div style={{ fontSize: big ? 46 : 42, color: MUTED, lineHeight: 1.4, marginTop: 36 }}>{native}</div>
     </div>
@@ -93,10 +97,10 @@ export default async function handler(req) {
   if (slide === 0) {
     text = `${hook}${headline.learn}${headline.native}`
     body = (
-      <>
-        <div style={{ fontFamily: 'Libre Franklin', fontSize: 40, color: ACCENT, marginBottom: 56, lineHeight: 1.4 }}>{hook}</div>
+      <div style={COLUMN}>
+        <div style={{ fontSize: 42, color: ACCENT, marginBottom: 56, lineHeight: 1.4 }}>{hook}</div>
         <Pair learn={headline.learn} native={headline.native} big />
-      </>
+      </div>
     )
   } else if (slide <= sentences.length) {
     const p = sentences[slide - 1]
@@ -106,17 +110,19 @@ export default async function handler(req) {
     const more = account.more(hiddenSentences)
     text = `${more}${cta}${account.bioNote}`
     body = (
-      <>
-        <div style={{ fontFamily: 'Libre Franklin', fontSize: 40, color: ACCENT, marginBottom: 40 }}>{more}</div>
+      <div style={COLUMN}>
+        <div style={{ fontSize: 42, color: ACCENT, marginBottom: 40 }}>{more}</div>
         <div style={{ fontSize: 66, fontWeight: 700, lineHeight: 1.3 }}>{cta}</div>
         <div style={{ display: 'flex', alignSelf: 'flex-start', marginTop: 64, background: INK, color: PAPER, fontFamily: 'Libre Franklin', fontSize: 38, padding: '26px 40px' }}>
           {account.bioNote}
         </div>
-      </>
+      </div>
     )
   }
 
-  const chrome = `${LANGUAGE_BY_CODE[account.lang].name} × ${LANGUAGE_BY_CODE[account.native].name}0123456789/ @${account.id}`
+  const pairName = `${LANGUAGE_BY_CODE[account.lang].name} × ${LANGUAGE_BY_CODE[account.native].name}`
+  // The label is shown in capitals, so load those glyphs too.
+  const chrome = `${pairName}${pairName.toUpperCase()}0123456789/ @${account.id}`
   return new ImageResponse(
     (
       <Frame account={account} slide={slide} total={total}>
