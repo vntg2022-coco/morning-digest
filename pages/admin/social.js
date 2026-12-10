@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/router'
 import AppLayout from '../../components/AppLayout'
 import { isAdmin } from '../../lib/admin.mjs'
-import { SOCIAL_ACCOUNT_BY_ID } from '../../lib/social/accounts.mjs'
+import { SOCIAL_ACCOUNT_BY_ID, cardCount } from '../../lib/social/accounts.mjs'
 import { loadSocialDrafts } from '../../lib/social/drafts.mjs'
 import { adminDb } from '../../lib/store.mjs'
 import { requireUser } from '../../lib/supabase/server'
@@ -79,11 +79,11 @@ function Draft({ draft, date, onWrite, busy }) {
       </section>
     )
   }
-  const slides = c.pairs.length + 1
+  const slides = cardCount(c)
   const version = encodeURIComponent(c.hook)
   const cardUrl = i => `/api/social/card?id=${draft.id}&slide=${i}&v=${version}`
-  const xLen = xLength(draft.posts.x)
-  const threadsLen = [...draft.posts.threads].length
+  const xCount = t => ({ text: `${xLength(t)} / 280`, over: xLength(t) > 280 })
+  const threadsCount = t => ({ text: `${[...t].length} / 500`, over: [...t].length > 500 })
 
   return (
     <section className="draft">
@@ -101,8 +101,10 @@ function Draft({ draft, date, onWrite, busy }) {
       </p>
       {c.review_ja && <p className="review">確認メモ: {c.review_ja}</p>}
 
-      <CopyBox label="X" text={draft.posts.x} count={{ text: `${xLen} / 280`, over: xLen > 280 }} />
-      <CopyBox label="Threads" text={draft.posts.threads} count={{ text: `${threadsLen} / 500`, over: threadsLen > 500 }} />
+      <CopyBox label="Threads post" text={draft.posts.threads} count={threadsCount(draft.posts.threads)} />
+      {draft.posts.threadsReply && <CopyBox label="Threads: your own first reply (post right away)" text={draft.posts.threadsReply} count={threadsCount(draft.posts.threadsReply)} />}
+      <CopyBox label="X post" text={draft.posts.x} count={xCount(draft.posts.x)} />
+      {draft.posts.xReply && <CopyBox label="X: your own reply" text={draft.posts.xReply} count={xCount(draft.posts.xReply)} />}
       <CopyBox label="Instagram caption" text={draft.posts.instagram} />
       <CopyBox label="Instagram bio link (set once)" text={draft.posts.bioLink} />
 
