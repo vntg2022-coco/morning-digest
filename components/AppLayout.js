@@ -25,7 +25,7 @@ export default function AppLayout({ title, children, wide = false }) {
   return (
     <div className="page">
       <Head>
-        <title>{`${title} · Good Morning Digest`}</title>
+        <title>{`${title} · Paperling`}</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
       <header>
@@ -36,7 +36,7 @@ export default function AppLayout({ title, children, wide = false }) {
           </button>
         </div>
         <Link href="/dashboard" legacyBehavior>
-          <a className="logo">Good Morning Digest</a>
+          <a className="logo">Paperling</a>
         </Link>
         <nav>
           {NAV.map(([href, label]) => (

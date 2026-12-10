@@ -48,7 +48,7 @@ export default function LandingPage() {
   return (
     <div className="page">
       <Head>
-        <title>Good Morning Digest — learn a language with the morning news</title>
+        <title>Paperling — learn a language with the morning news</title>
         <meta name="description" content="Every morning, three news stories in the language you are learning, side by side with your own. 12 languages, 3 levels." />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
@@ -56,7 +56,7 @@ export default function LandingPage() {
       <header className="header">
         <div className="wrap bar">
           <a href="#top" className="logo">
-            <span className="dot" /> Good Morning Digest
+            <span className="dot" /> Paperling
           </a>
           <nav className="nav">
             {NAV.map(([label, href]) => (
@@ -199,7 +199,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <footer className="footer">© {new Date().getFullYear()} Good Morning Digest</footer>
+      <footer className="footer">© {new Date().getFullYear()} Paperling</footer>
 
       <style jsx>{`
         .page { color: #121212; background: #fff; }

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/router'
 import AuthLayout from '../components/AuthLayout'
 import { getSupabaseBrowser } from '../lib/supabase/browser'
+import { signupSource } from '../lib/signup-source'
 
 export default function Signup() {
   const router = useRouter()
@@ -20,7 +21,11 @@ export default function Signup() {
     const { data, error } = await getSupabaseBrowser().auth.signUp({
       email,
       password,
-      options: { emailRedirectTo: `${window.location.origin}/auth/callback` },
+      options: {
+        emailRedirectTo: `${window.location.origin}/auth/callback`,
+        // Which social post brought them here, if any (counted on /admin/social).
+        data: signupSource() ? { signup_source: signupSource() } : undefined,
+      },
     })
     setLoading(false)
     if (error) return setError(error.message)

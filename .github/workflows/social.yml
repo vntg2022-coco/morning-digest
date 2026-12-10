@@ -1,0 +1,25 @@
+# Writes the day's social media drafts (shown at /admin/social) once a day,
+# half an hour after Vercel's 09:00 UTC content build. Uses the same two
+# repository secrets as deliver.yml: APP_URL and CRON_SECRET.
+name: Social drafts
+on:
+  schedule:
+    - cron: '30 9 * * *'
+  workflow_dispatch:
+jobs:
+  drafts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Ask the site to write today's drafts
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$APP_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "APP_URL or CRON_SECRET is not set; skipping."
+            exit 0
+          fi
+          curl --fail-with-body --silent --show-error --max-time 320 \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            "$APP_URL/api/cron/social"
