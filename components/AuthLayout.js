@@ -7,12 +7,12 @@ export default function AuthLayout({ title, subtitle, children, wide = false }) 
   return (
     <div className="page">
       <Head>
-        <title>{`${title} · Good Morning Digest`}</title>
+        <title>{`${title} · Paperling`}</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
       <header>
         <Link href="/" legacyBehavior>
-          <a className="logo">Good Morning Digest</a>
+          <a className="logo">Paperling</a>
         </Link>
       </header>
       <main className={wide ? 'wide' : ''}>

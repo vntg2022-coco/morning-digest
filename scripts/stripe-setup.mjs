@@ -5,8 +5,8 @@
 import { LOOKUP, stripe } from '../lib/billing.mjs'
 
 const WANTED = [
-  { lookup: LOOKUP.standard, product: 'Good Morning Digest Standard', amount: 499, recurring: { interval: 'month' } },
-  { lookup: LOOKUP.premium, product: 'Good Morning Digest Premium', amount: 999, recurring: { interval: 'month' } },
+  { lookup: LOOKUP.standard, product: 'Paperling Standard', amount: 499, recurring: { interval: 'month' } },
+  { lookup: LOOKUP.premium, product: 'Paperling Premium', amount: 999, recurring: { interval: 'month' } },
   { lookup: LOOKUP.languageSlot, product: 'Extra learning language', amount: 499 },
 ]
 

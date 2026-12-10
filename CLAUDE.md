@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Good Morning Digest: a language-learning news service. Users pick a native language and one or more learning languages from 12, and every morning get an email linking to 3 news articles written in their learning language at their level, shown side by side with a native-language translation, with click-to-define words and a vocab list. Site UI copy is English only. The owner communicates in Japanese.
+Paperling: a language-learning news service. Users pick a native language and one or more learning languages from 12, and every morning get an email linking to 3 news articles written in their learning language at their level, shown side by side with a native-language translation, with click-to-define words and a vocab list. Site UI copy is English only. The owner communicates in Japanese.
 
 **`docs/SPEC.md` is the agreed product spec** (plans, pricing, trial, LP sections, build order). Read it before product work and keep it updated when decisions change.
 
