@@ -2,7 +2,7 @@
 // GET /api/social/card?id=<social_posts.id>&slide=<n>
 //   slide 0           cover: hook, headline and its translation
 //   slide 1..k        one teaser sentence and its translation per slide
-//   slide k+1         call to action: the rest is on the site
+//   slide k+1         call to action: learn this way every morning on the site
 // The text is what the post itself shows publicly, so no sign-in is needed.
 
 import { ImageResponse } from 'next/og'
@@ -87,7 +87,8 @@ export default async function handler(req) {
   const post = await loadPost(id)
   const account = post && SOCIAL_ACCOUNT_BY_ID[post.account]
   if (!account) return new Response('Not found', { status: 404 })
-  const { hook, cta, pairs, hiddenSentences } = post.content
+  const { hook, cta, pairs, source } = post.content
+  const credit = source?.name ? `${account.sourceLabel}: ${source.name}` : ''
   const [headline, ...sentences] = pairs
   const total = sentences.length + 2
   if (slide >= total) return new Response('Not found', { status: 404 })
@@ -95,11 +96,12 @@ export default async function handler(req) {
   let body
   let text
   if (slide === 0) {
-    text = `${hook}${headline.learn}${headline.native}`
+    text = `${hook}${headline.learn}${headline.native}${credit}`
     body = (
       <div style={COLUMN}>
         <div style={{ fontSize: 42, color: ACCENT, marginBottom: 56, lineHeight: 1.4 }}>{hook}</div>
         <Pair learn={headline.learn} native={headline.native} big />
+        {credit && <div style={{ fontSize: 28, color: MUTED, marginTop: 48 }}>{credit}</div>}
       </div>
     )
   } else if (slide <= sentences.length) {
@@ -107,11 +109,10 @@ export default async function handler(req) {
     text = `${p.learn}${p.native}`
     body = <Pair learn={p.learn} native={p.native} />
   } else {
-    const more = account.more(hiddenSentences)
-    text = `${more}${cta}${account.bioNote}`
+    text = `${account.tagline}${cta}${account.bioNote}`
     body = (
       <div style={COLUMN}>
-        <div style={{ fontSize: 42, color: ACCENT, marginBottom: 40 }}>{more}</div>
+        <div style={{ fontSize: 42, color: ACCENT, marginBottom: 40 }}>{account.tagline}</div>
         <div style={{ fontSize: 66, fontWeight: 700, lineHeight: 1.3 }}>{cta}</div>
         <div style={{ display: 'flex', alignSelf: 'flex-start', marginTop: 64, background: INK, color: PAPER, fontFamily: 'Libre Franklin', fontSize: 38, padding: '26px 40px' }}>
           {account.bioNote}
