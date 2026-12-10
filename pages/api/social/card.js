@@ -2,12 +2,13 @@
 // GET /api/social/card?id=<social_posts.id>&slide=<n>
 //   slide 0           cover: hook, headline and its translation
 //   slide 1..k        one teaser sentence and its translation per slide
-//   slide k+1         call to action: learn this way every morning on the site
+//   slide k+1         the phrase of the day (drafts that have one)
+//   last slide        call to action: learn this way every morning on the site
 // The text is what the post itself shows publicly, so no sign-in is needed.
 
 import { ImageResponse } from 'next/og'
 import { LANGUAGE_BY_CODE } from '../../../lib/languages.mjs'
-import { SOCIAL_ACCOUNT_BY_ID } from '../../../lib/social/accounts.mjs'
+import { SOCIAL_ACCOUNT_BY_ID, cardCount } from '../../../lib/social/accounts.mjs'
 
 export const config = { runtime: 'edge' }
 
@@ -87,10 +88,10 @@ export default async function handler(req) {
   const post = await loadPost(id)
   const account = post && SOCIAL_ACCOUNT_BY_ID[post.account]
   if (!account) return new Response('Not found', { status: 404 })
-  const { hook, cta, pairs, source } = post.content
+  const { hook, cta, pairs, source, phrase } = post.content
   const credit = source?.name ? `${account.sourceLabel}: ${source.name}` : ''
   const [headline, ...sentences] = pairs
-  const total = sentences.length + 2
+  const total = cardCount(post.content)
   if (slide >= total) return new Response('Not found', { status: 404 })
 
   let body
@@ -108,6 +109,16 @@ export default async function handler(req) {
     const p = sentences[slide - 1]
     text = `${p.learn}${p.native}`
     body = <Pair learn={p.learn} native={p.native} />
+  } else if (phrase && slide === sentences.length + 1) {
+    text = `${account.phraseLabel}${account.phraseLabel.toUpperCase()}${phrase.learn}${phrase.meaning}${phrase.note}`
+    body = (
+      <div style={COLUMN}>
+        <div style={{ fontFamily: 'Libre Franklin', fontSize: 34, color: ACCENT, letterSpacing: 2, textTransform: 'uppercase', marginBottom: 48 }}>{account.phraseLabel}</div>
+        <div style={{ fontSize: 96, fontWeight: 700, lineHeight: 1.15 }}>{phrase.learn}</div>
+        <div style={{ fontSize: 54, lineHeight: 1.4, marginTop: 36 }}>{phrase.meaning}</div>
+        <div style={{ fontSize: 38, color: MUTED, lineHeight: 1.5, marginTop: 56, borderLeft: `6px solid ${ACCENT}`, paddingLeft: 32 }}>{phrase.note}</div>
+      </div>
+    )
   } else {
     text = `${account.tagline}${cta}${account.bioNote}`
     body = (
