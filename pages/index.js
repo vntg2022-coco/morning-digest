@@ -199,7 +199,14 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <footer className="footer">© {new Date().getFullYear()} Paperling</footer>
+      <footer className="footer">
+        © {new Date().getFullYear()} Paperling
+        <span className="footer-links">
+          <Link href="/tokushoho" legacyBehavior><a>特定商取引法に基づく表記</a></Link>
+          <Link href="/privacy" legacyBehavior><a>Privacy</a></Link>
+          <Link href="/terms" legacyBehavior><a>Terms</a></Link>
+        </span>
+      </footer>
 
       <style jsx>{`
         .page { color: #121212; background: #fff; }
@@ -273,6 +280,8 @@ export default function LandingPage() {
         .back { display: block; margin-top: 16px; font-size: 13px; color: #5a5a5a; }
 
         .footer { border-top: 1px solid #dfdfdf; padding: 24px; text-align: center; font-size: 12px; color: #5a5a5a; }
+        .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-top: 10px; }
+        .footer-links a { color: #5a5a5a; }
 
         @media (max-width: 860px) {
           .nav { display: none; }
