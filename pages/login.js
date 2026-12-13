@@ -42,7 +42,7 @@ export default function Login() {
       <p className="note">
         New here?{' '}
         <Link href="/signup" legacyBehavior>
-          <a>Try it free today</a>
+          <a>Start your free trial</a>
         </Link>
       </p>
     </AuthLayout>

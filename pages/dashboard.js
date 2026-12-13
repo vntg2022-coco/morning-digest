@@ -141,11 +141,11 @@ export default function NewsBox({ plan, savedPlan, preparing, trialEndsAt, previ
       )}
       {plan === 'inactive' && (
         <p className="banner warn">
-          {savedPlan === 'preview' ? 'Your free preview day has ended.' : 'Your access has ended.'}{' '}
+          {savedPlan === 'preview' ? 'Start your 7-day free trial to read today’s stories.' : 'Your access has ended.'}{' '}
           <Link href="/billing" legacyBehavior>
-            <a>{savedPlan === 'preview' ? 'Start your 7-day free trial' : 'Choose a plan'}</a>
-          </Link>{' '}
-          to keep reading.
+            <a>{savedPlan === 'preview' ? 'Start free trial' : 'Choose a plan'}</a>
+          </Link>
+          {savedPlan === 'preview' ? '' : ' to keep reading.'}
         </p>
       )}
 
