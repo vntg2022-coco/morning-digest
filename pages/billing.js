@@ -97,7 +97,6 @@ export default function Billing(props) {
           <p>{cancelAtPeriodEnd ? `Cancelled. You keep access until ${day(periodEnd)}.` : `Renews on ${day(periodEnd)}.`}</p>
         )}
         {status === 'past_due' && <p className="warn">Your last payment didn’t go through. Update your card to keep reading.</p>}
-        {plan === 'preview' && <p>You’re on your free preview day. Start a 7-day free trial to keep reading.</p>}
         {!live && plan === 'inactive' && <p className="warn">Your access has ended. Choose a plan to keep reading.</p>}
         <p className="small">
           Your language list holds {capacity} language{capacity === 1 ? '' : 's'}

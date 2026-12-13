@@ -48,7 +48,7 @@ export default function Signup() {
   }
 
   return (
-    <AuthLayout title="Try today’s stories free" subtitle="No card needed. Read today’s 3 stories with every Premium feature until tomorrow morning.">
+    <AuthLayout title="Start your 7-day free trial" subtitle="Create your account, then add a card to start. Every Premium feature is free for 7 days. Cancel anytime.">
       <form onSubmit={handleSubmit} noValidate>
         <label htmlFor="email">Email address</label>
         <input id="email" type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)} />
