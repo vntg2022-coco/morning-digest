@@ -32,6 +32,7 @@ export async function getServerSideProps(ctx) {
   return {
     props: {
       done: ctx.query.done ?? null,
+      welcome: Boolean(ctx.query.welcome),
       plan: currentPlan(profile),
       status: profile.subscription_status ?? null,
       subscribedPlan: profile.subscribed_plan ?? null,
@@ -60,7 +61,7 @@ async function post(url, body) {
 }
 
 export default function Billing(props) {
-  const { done, plan, status, subscribedPlan, trialUsed, trialEndsAt, periodEnd, cancelAtPeriodEnd, capacity, extraSlots } = props
+  const { done, welcome, plan, status, subscribedPlan, trialUsed, trialEndsAt, periodEnd, cancelAtPeriodEnd, capacity, extraSlots } = props
   const [busy, setBusy] = useState(null)
   const [error, setError] = useState('')
   const live = LIVE.includes(status)
@@ -97,7 +98,8 @@ export default function Billing(props) {
           <p>{cancelAtPeriodEnd ? `Cancelled. You keep access until ${day(periodEnd)}.` : `Renews on ${day(periodEnd)}.`}</p>
         )}
         {status === 'past_due' && <p className="warn">Your last payment didn’t go through. Update your card to keep reading.</p>}
-        {!live && plan === 'inactive' && <p className="warn">Your access has ended. Choose a plan to keep reading.</p>}
+        {!live && plan === 'inactive' && welcome && <p className="warn">Last step: choose a plan and add a card to start your 7-day free trial. You won’t be charged until the trial ends, and you can cancel anytime.</p>}
+        {!live && plan === 'inactive' && !welcome && <p className="warn">Your access has ended. Choose a plan to keep reading.</p>}
         <p className="small">
           Your language list holds {capacity} language{capacity === 1 ? '' : 's'}
           {extraSlots ? ` (including ${extraSlots} extra)` : ''}.

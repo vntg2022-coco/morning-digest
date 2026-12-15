@@ -59,7 +59,8 @@ export default function Onboarding() {
     const body = await res.json().catch(() => ({}))
     setSaving(false)
     if (!res.ok) return setError(body.error ?? 'Something went wrong. Please try again.')
-    router.push('/dashboard')
+    // Account setup ends with choosing a plan and adding a card (7-day free trial).
+    router.push('/billing?welcome=1')
   }
 
   return (
