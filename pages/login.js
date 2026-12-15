@@ -40,6 +40,11 @@ export default function Login() {
         </button>
       </form>
       <p className="note">
+        <Link href="/forgot-password" legacyBehavior>
+          <a>Forgot your password?</a>
+        </Link>
+      </p>
+      <p className="note">
         New here?{' '}
         <Link href="/signup" legacyBehavior>
           <a>Start your free trial</a>

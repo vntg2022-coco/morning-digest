@@ -12,8 +12,10 @@ export async function getServerSideProps(ctx) {
   else if (tokenHash && type) ({ error } = await supabase.auth.verifyOtp({ token_hash: String(tokenHash), type: String(type) }))
   else error = { message: 'missing code' }
 
-  if (error) return { redirect: { destination: '/login?confirm=failed', permanent: false } }
-  return { redirect: { destination: '/onboarding', permanent: false } }
+  // Password-reset links come back here with ?next=/reset-password (or type=recovery).
+  const isReset = ctx.query.next === '/reset-password' || type === 'recovery'
+  if (error) return { redirect: { destination: isReset ? '/forgot-password?expired=1' : '/login?confirm=failed', permanent: false } }
+  return { redirect: { destination: isReset ? '/reset-password' : '/onboarding', permanent: false } }
 }
 
 export default function AuthCallback() {

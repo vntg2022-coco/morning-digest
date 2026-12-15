@@ -75,6 +75,10 @@ export default function LegalLayout({ title, updated, lang = 'en', children }) {
         main :global(ul) {
           margin: 0 0 14px;
           padding-left: 22px;
+          list-style: disc;
+        }
+        main :global(li) {
+          margin-bottom: 6px;
         }
         main :global(a) {
           color: #326891;
