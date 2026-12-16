@@ -49,7 +49,7 @@ export async function getServerSideProps(ctx) {
 const day = d => new Date(d).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
 
 const OFFERS = [
-  { key: 'standard', price: '$4.99', points: ['1 story a day (you choose 1 of 3)', '1 learning language; switch anytime', 'Side-by-side translation and tap-to-define'] },
+  { key: 'standard', price: '$6', points: ['1 story a day (you choose 1 of 3)', '1 learning language; switch anytime', 'Side-by-side translation and tap-to-define'] },
   { key: 'premium', price: '$9.99', points: ['All 3 stories every day', '2 learning languages, both delivered', 'Personal vocab list and full archive'] },
 ]
 
