@@ -64,6 +64,7 @@ export default function Billing(props) {
   const { done, welcome, plan, status, subscribedPlan, trialUsed, trialEndsAt, periodEnd, cancelAtPeriodEnd, capacity, extraSlots } = props
   const [busy, setBusy] = useState(null)
   const [error, setError] = useState('')
+  const [code, setCode] = useState('')
   const live = LIVE.includes(status)
 
   async function go(key, url, body) {
@@ -125,6 +126,10 @@ export default function Billing(props) {
               Every Premium feature for 7 days. You won’t be charged until the trial ends, and you can cancel anytime before then.
             </p>
           )}
+          <div className="codebox">
+            <label htmlFor="code">Have a code?</label>
+            <input id="code" type="text" placeholder="Enter your code" autoCapitalize="characters" autoComplete="off" value={code} onChange={e => setCode(e.target.value)} />
+          </div>
           <div className="offers">
             {OFFERS.map(o => (
               <div key={o.key} className={`offer ${o.key === 'premium' ? 'featured' : ''}`}>
@@ -138,7 +143,7 @@ export default function Billing(props) {
                     <li key={p}>{p}</li>
                   ))}
                 </ul>
-                <button type="button" className={`btn ${o.key === 'premium' ? 'light' : ''}`} disabled={busy} onClick={() => go(o.key, '/api/billing/checkout', { plan: o.key })}>
+                <button type="button" className={`btn ${o.key === 'premium' ? 'light' : ''}`} disabled={busy} onClick={() => go(o.key, '/api/billing/checkout', { plan: o.key, code: code.trim() })}>
                   {busy === o.key ? 'Opening…' : trialUsed ? `Choose ${PLANS[o.key].label}` : 'Start free trial'}
                 </button>
               </div>
@@ -160,6 +165,21 @@ export default function Billing(props) {
           font-weight: 400;
           font-size: 28px;
           margin: 36px 0 8px;
+        }
+        .codebox {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          margin: 16px 0;
+          font-family: var(--font-sans), sans-serif;
+          font-size: 14px;
+        }
+        .codebox input {
+          border: 1px solid #121212;
+          padding: 8px 10px;
+          font-size: 14px;
+          width: 220px;
+          background: #fff;
         }
         .current {
           border-top: 1px solid #121212;
