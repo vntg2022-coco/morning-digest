@@ -16,7 +16,7 @@ const TESTIMONIALS = []
 const PLANS = [
   {
     name: 'Standard',
-    price: '$4.99',
+    price: '$6',
     features: ['Choose 1 of 3 stories every day', '1 learning language', 'Side-by-side translation', 'Tap any word for its meaning'],
   },
   {
